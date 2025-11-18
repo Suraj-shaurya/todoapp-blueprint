@@ -1,0 +1,18 @@
+resource "azurerm_storage_account" "sa" {
+  for_each                 = var.storage_accounts
+
+  name                     = each.value.name
+  resource_group_name      = each.value.resource_group_name
+  location                 = each.value.location
+
+  account_tier             = each.value.tier
+  account_replication_type = each.value.replication_type
+
+#   allow_blob_public_access  = false
+  min_tls_version           = "TLS1_2"
+
+  tags = {
+    env = "prod"
+    owner = "terraform"
+  }
+}
